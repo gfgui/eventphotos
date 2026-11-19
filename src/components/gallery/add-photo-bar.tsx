@@ -16,7 +16,7 @@ export function AddPhotoBar({
   onChoosePhotos,
 }: Props) {
   return (
-    <div className="fixed inset-x-0 bottom-0 z-30 border-t bg-background/95 px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] backdrop-blur-xl">
+    <div className="fixed inset-x-0 bottom-0 z-30 border-t bg-background px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))]">
       <div className="mx-auto max-w-[508px]">
         {error && (
           <p role="alert" className="mb-2 text-center text-sm text-destructive">

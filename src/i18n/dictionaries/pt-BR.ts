@@ -23,8 +23,7 @@ export const ptBR = {
     nameLabel: "Qual é o seu nome?",
     namePlaceholder: "Digite seu nome completo",
     roleGreeting: "Prazer, {name}.",
-    roleTitle: "Quem é você nesse dia especial?",
-    avatarEyebrow: "Último detalhe",
+    roleTitle: "Qual é o seu papel no evento?",
     avatarTitle: "Escolha seu avatar",
     avatarSets: {
       casual: "Descontraído",
@@ -88,9 +87,8 @@ export const ptBR = {
         vintage: "Vintage",
       },
     },
-    emptyTitle: "Sua galeria começa aqui",
-    emptyDescription:
-      "Adicione sua primeira foto e compartilhe esse momento com todos os convidados.",
+    emptyTitle: "Nenhuma foto por aqui ainda",
+    emptyDescription: "Tire uma foto ou escolha uma da galeria do celular.",
     emptyAction: "Escolher foto",
     photoBy: "Foto de {name}",
     closeViewer: "Fechar",
@@ -211,9 +209,39 @@ export const ptBR = {
       back: "Todos os eventos",
       settings: "Configurações",
       appearance: "Aparência",
+      qrCode: "QR Code",
       photos: "Fotos",
       guestLink: "Link dos convidados",
       openAsGuest: "Abrir como convidado",
+    },
+    qrCode: {
+      intro:
+        "Imprima o cartão e espalhe pelas mesas. Os convidados apontam a câmera do celular e entram, sem instalar nada.",
+      loopbackWarning:
+        "O QR Code abre {url}, que só funciona neste computador. Para os celulares, defina PUBLIC_URL com o IP do notebook na rede do evento, como http://192.168.0.10:3000, e reinicie o app.",
+      wifiTitle: "Wi-Fi do evento",
+      wifiHint:
+        "Opcional. Com o nome da rede, o cartão ganha um segundo QR Code, que conecta o celular ao Wi-Fi. Nada disso fica salvo: serve só para este cartão.",
+      wifiName: "Nome da rede",
+      wifiPassword: "Senha",
+      wifiPasswordHint: "Deixe em branco se a rede for aberta.",
+      print: "Imprimir cartão",
+      download: "Baixar QR Code",
+      downloadHint:
+        "Só o QR Code do link, em SVG, para usar no convite ou numa arte própria.",
+      preview: "Prévia do cartão",
+      card: {
+        openOnly: "Aponte a câmera do celular",
+        connectStep: "1. Entre no Wi-Fi",
+        openStep: "2. Abra o evento",
+        network: "Rede: {name}",
+        password: "Senha: {password}",
+        openNetwork: "Rede aberta, sem senha",
+        noInternet:
+          "Esta rede não tem internet. Se o celular perguntar, escolha continuar conectado.",
+        eventQrLabel: "QR Code do link do evento",
+        wifiQrLabel: "QR Code da rede Wi-Fi {name}",
+      },
     },
     appearance: {
       theme: "Tema",
@@ -224,9 +252,18 @@ export const ptBR = {
           name: "Padrão",
           description: "Preto e branco, o visual de base do app",
         },
-        essential: { name: "Essencial", description: "Neutro e contemporâneo" },
-        heritage: { name: "Herança", description: "Romântico e rebuscado" },
-        confetti: { name: "Confete", description: "Leve e informal" },
+        essential: {
+          name: "Essencial",
+          description: "Página branca, a cor fica com as fotos",
+        },
+        heritage: {
+          name: "Herança",
+          description: "Clássico, como um convite de casamento",
+        },
+        confetti: {
+          name: "Confete",
+          description: "Colorido e informal, para festas",
+        },
       },
       inUse: "Em uso",
       headingFont: "Fonte dos títulos",

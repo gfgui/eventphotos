@@ -242,10 +242,7 @@ function ThemePreview({ theme, headingFont, event, texts }: PreviewProps) {
     >
       <EventMonogram event={event} className="text-3xl leading-none" />
       <span className="grid gap-1">
-        <span
-          data-slot="eyebrow"
-          className="text-[10px] font-medium tracking-[0.16em] text-muted-foreground uppercase"
-        >
+        <span className="text-[11px] text-muted-foreground">
           {texts.welcome}
         </span>
         <span

@@ -29,12 +29,6 @@ export function AvatarStep({
   return (
     <div className="flex flex-1 flex-col duration-300 animate-in fade-in slide-in-from-bottom-2">
       <div className="text-center">
-        <p
-          data-slot="eyebrow"
-          className="mb-2 text-xs font-medium text-muted-foreground"
-        >
-          {dict.avatarEyebrow}
-        </p>
         <h1
           data-slot="page-title"
           className="font-heading text-3xl leading-tight tracking-tight"

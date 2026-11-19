@@ -1,0 +1,11 @@
+/*
+ * The one trait the essential, heritage and confetti themes share: the active tab is underlined in
+ * the theme's accent color. Everything else (fonts, weights, corners) is each theme's own.
+ *
+ * Components opt in through their data-slot attribute, the same hook shadcn/ui components use.
+ */
+
+:is([data-theme="essential"], [data-theme="heritage"], [data-theme="confetti"])
+  [data-slot="tabs-trigger"]::after {
+  background-color: var(--primary);
+}

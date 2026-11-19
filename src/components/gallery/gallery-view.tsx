@@ -225,7 +225,7 @@ export function GalleryView({
   return (
     <main className="min-h-dvh pb-[calc(80px+env(safe-area-inset-bottom))]">
       <Tabs value={currentTab} onValueChange={(value: Tab) => setTab(value)}>
-        <header className="sticky top-0 z-30 bg-background/95 backdrop-blur-xl">
+        <header className="sticky top-0 z-30 bg-background">
           <GalleryHeader event={event} guest={guest} greeting={dict.greeting} />
           <div className="mx-auto max-w-[540px] px-4">
             <TabsList

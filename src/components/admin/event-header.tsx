@@ -6,7 +6,7 @@ import { buttonVariants } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/pt-BR";
 import { formatEventDate } from "@/i18n/format";
-import { env } from "@/lib/env";
+import { guestUrl as guestUrlOf } from "@/lib/events";
 
 type Props = {
   lang: Locale;
@@ -19,6 +19,7 @@ type Props = {
 const tabs = [
   { id: "settings", path: "" },
   { id: "appearance", path: "/appearance" },
+  { id: "qrCode", path: "/qr-code" },
   { id: "photos", path: "/photos" },
 ] as const;
 
@@ -28,10 +29,10 @@ const tabClass =
 /** What the pages of an event share: its name, the guests' link and the tabs. */
 export function EventHeader({ lang, event, current, dict }: Props) {
   const eventPath = `/${lang}/admin/events/${event.id}`;
-  const guestUrl = `${env.PUBLIC_URL}/${event.slug}`;
+  const guestUrl = guestUrlOf(event);
 
   return (
-    <div className="grid gap-6">
+    <div className="grid gap-6 print:hidden">
       <div className="grid justify-items-start gap-1">
         <BackLink href={`/${lang}/admin`}>{dict.back}</BackLink>
         <h1 className="mt-2 font-heading text-2xl font-semibold tracking-tight">

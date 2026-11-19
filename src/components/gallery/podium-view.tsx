@@ -126,8 +126,8 @@ function Board({ id, title, empty, children }: BoardProps) {
 
 function Place({ index, dict }: { index: number; dict: Dict }) {
   return (
-    <span className="w-6 shrink-0 text-center text-sm font-semibold text-muted-foreground">
-      <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+    <span className="w-5 shrink-0 text-center font-heading text-lg font-semibold tabular-nums">
+      <span aria-hidden="true">{index + 1}</span>
       <span className="sr-only">
         {format(dict.place, { place: index + 1 })}
       </span>

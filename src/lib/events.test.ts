@@ -1,8 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
-import { fixedLocale } from "@/lib/events";
+import { fixedLocale, guestUrl } from "@/lib/events";
 
-// fixedLocale doesn't query anything, but its module loads the database client.
+// Neither function queries anything, but their module loads the database client.
 vi.mock("@/lib/db", () => ({ db: {} }));
+vi.mock("@/lib/env", () => ({
+  env: { PUBLIC_URL: "http://192.168.0.10:3000" },
+}));
 
 describe("fixedLocale", () => {
   it("returns the language the hosts fixed", () => {
@@ -18,5 +21,13 @@ describe("fixedLocale", () => {
   it("ignores a language the app doesn't have", () => {
     expect(fixedLocale({ guestLocale: "fr" })).toBeNull();
     expect(fixedLocale({ guestLocale: "" })).toBeNull();
+  });
+});
+
+describe("guestUrl", () => {
+  it("is the public address plus the slug, with no language", () => {
+    expect(guestUrl({ slug: "casamento-ana-bruno" })).toBe(
+      "http://192.168.0.10:3000/casamento-ana-bruno",
+    );
   });
 });

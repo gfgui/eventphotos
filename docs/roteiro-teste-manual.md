@@ -1,6 +1,6 @@
 # Roteiro de teste manual: fases 1 a 3
 
-Roteiro para conferir à mão o que já está pronto: primeiro acesso do anfitrião, criação e configuração do evento (com capa e rankings), aparência, entrada do convidado, envio de fotos pela câmera ou pela galeria, com filtros, curtidas, Pódio, download dos originais e idiomas. Moderação, QR Code e tempo real ficam fora, porque ainda não existem.
+Roteiro para conferir à mão o que já está pronto: primeiro acesso do anfitrião, criação e configuração do evento (com capa e rankings), aparência, entrada do convidado, envio de fotos pela câmera ou pela galeria, com filtros, curtidas, Pódio, download dos originais e idiomas. Moderação e tempo real ficam fora, porque ainda não existem.
 
 Cada passo traz o que fazer e, em seguida, o resultado esperado. Marque `[x]` no que passar e anote o que falhar.
 
@@ -105,6 +105,19 @@ O bloqueio depois de 5 senhas erradas fica para o fim (seção 13), porque trava
 - [ ] Depois da seção 4, voltar aqui, trocar para Confete e recarregar a página do convidado.
   Esperado: o convidado só vê o tema novo depois de recarregar (ainda não há tempo real).
 
+## 3a. QR Code (RF05)
+
+- [ ] Abrir a aba QR Code.
+  Esperado: à esquerda, o texto do cartão, o aviso de que `localhost` só funciona neste computador (enquanto `PUBLIC_URL` estiver assim) e os campos do Wi-Fi. À direita, o cartão no tema do evento, com o monograma, o nome, a data, um QR Code grande, o link e, no modo local, o aviso de que a rede não tem internet.
+- [ ] Preencher "Nome da rede".
+  Esperado: o cartão passa a ter dois códigos, "1. Entre no Wi-Fi" e "2. Abra o evento", com "Rede aberta, sem senha" até a senha ser preenchida.
+- [ ] Tocar em "Imprimir cartão".
+  Esperado: a prévia de impressão mostra só o cartão, com 10,5 × 14,8 cm (A6) e borda tracejada para recortar.
+- [ ] Tocar em "Baixar QR Code".
+  Esperado: baixa `qr-code-<slug>.svg`, preto no branco, que abre o link do evento quando lido pela câmera.
+- [ ] Recarregar a página.
+  Esperado: os campos do Wi-Fi voltam vazios, porque nada é salvo.
+
 ## 4. Entrada do convidado (convidado 1, janela anônima)
 
 - [ ] Na página do evento no painel, tocar em "Abrir como convidado" e copiar o endereço para a janela anônima. Ou colar o "Link dos convidados" direto.
@@ -124,7 +137,7 @@ O bloqueio depois de 5 senhas erradas fica para o fim (seção 13), porque trava
 - [ ] Trocar de conjunto e escolher um avatar.
   Esperado: o avatar fica marcado e "Entrar na galeria" é liberado.
 - [ ] Tocar em "Entrar na galeria".
-  Esperado: vai para `/pt-BR/casamento-de-ana-joao/gallery`, com o avatar, "Olá, Maria Silva", o papel, as abas Fotos, Pódio e Minhas fotos, o estado vazio "Sua galeria começa aqui" e os botões "Tirar foto" e "Galeria".
+  Esperado: vai para `/pt-BR/casamento-de-ana-joao/gallery`, com o avatar, "Olá, Maria Silva", o papel, as abas Fotos, Pódio e Minhas fotos, o estado vazio "Nenhuma foto por aqui ainda" e os botões "Tirar foto" e "Galeria".
 - [ ] Abrir de novo o link do evento.
   Esperado: vai direto para a galeria, sem repetir a entrada.
 - [ ] No painel (janela normal), recarregar a lista de eventos.
@@ -320,8 +333,9 @@ docker compose exec postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -
 
 1. Conectar o celular no mesmo Wi-Fi do computador. O IP do computador nesta rede era `10.99.59.149`; confira com `ipconfig`.
 2. No `.env`, trocar `PUBLIC_URL` para `http://10.99.59.149:3000` e reiniciar o `npm run dev`.
-3. No celular, abrir `http://10.99.59.149:3000/<slug>` e repetir as seções 4, 5 e 12. "Tirar foto" deve abrir direto a câmera do celular. No iPhone, testar também uma foto HEIC da galeria.
-4. Se o celular não conectar, liberar as portas 3000 e 3900 no firewall do Windows.
+3. No painel, abrir a aba QR Code: o aviso sobre `localhost` some, e o QR Code aponta para o IP. Preencher o nome e a senha do Wi-Fi e apontar a câmera do celular para o primeiro código: o celular oferece entrar na rede. Apontar para o segundo: abre o evento. Testar no iPhone e no Android.
+4. No celular, abrir `http://10.99.59.149:3000/<slug>` e repetir as seções 4, 5 e 12. "Tirar foto" deve abrir direto a câmera do celular. No iPhone, testar também uma foto HEIC da galeria.
+5. Se o celular não conectar, liberar as portas 3000 e 3900 no firewall do Windows.
 
 Com `PUBLIC_URL` no IP, envios feitos de `localhost` são recusados. No computador, use o endereço com o IP também. Ao terminar, volte `PUBLIC_URL` para `http://localhost:3000`.
 

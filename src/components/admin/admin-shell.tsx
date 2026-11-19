@@ -25,7 +25,7 @@ type ShellProps = {
 export function AdminShell({ lang, hostName, dict, children }: ShellProps) {
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="border-b">
+      <header className="border-b print:hidden">
         <div className="mx-auto flex w-full max-w-4xl items-center justify-between gap-4 px-4 py-3">
           <Link href={`/${lang}/admin`} className="font-medium">
             {dict.admin.panel}
@@ -42,10 +42,10 @@ export function AdminShell({ lang, hostName, dict, children }: ShellProps) {
           </div>
         </div>
       </header>
-      <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8">
+      <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8 print:p-0">
         {children}
       </main>
-      <footer className="pb-6">
+      <footer className="pb-6 print:hidden">
         <LanguageSwitcher current={lang} label={dict.languageSwitcher.label} />
       </footer>
     </div>

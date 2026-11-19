@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { cache } from "react";
 import { hasLocale, type Locale } from "@/i18n/config";
 import { db } from "@/lib/db";
+import { env } from "@/lib/env";
 
 /** The event behind a URL, loaded once per request. An unknown slug renders the 404 page. */
 export const getEvent = cache(async (slug: string) => {
@@ -20,6 +21,14 @@ export function fixedLocale({
   guestLocale: string | null;
 }): Locale | null {
   return guestLocale && hasLocale(guestLocale) ? guestLocale : null;
+}
+
+/**
+ * The address guests open, the one in the QR Code. It has no language: the app picks the one
+ * chosen before or, on a first visit, the phone's.
+ */
+export function guestUrl({ slug }: { slug: string }) {
+  return `${env.PUBLIC_URL}/${slug}`;
 }
 
 /** The random part of a cover's key. A new cover gets a new one, so its address changes too. */

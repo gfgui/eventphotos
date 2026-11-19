@@ -73,6 +73,12 @@ When the app starts in local mode, it sets the bucket's CORS to the origin in `P
 
 If the phone can't connect, allow ports 3000 and 3900 in the computer's firewall.
 
+## QR Code
+
+The event's **QR Code** tab in the panel shows a card to print and spread over the tables, in the event's theme and in the guests' language when the hosts fixed one. The QR Code opens the guests' link, `PUBLIC_URL` plus the slug, with no language. With the event's Wi-Fi filled in, the card gets a second QR Code that joins the network, in the `WIFI:` format the phone's camera reads on iPhone and Android. The network and its password are never sent to the server: they only exist in the page while the card is printed. In local mode the card also tells guests to stay connected when the phone warns that the network has no internet.
+
+The tab warns when `PUBLIC_URL` is `localhost`, an address no phone can open. **Download QR Code** saves only the link's code, as SVG, for an invitation or a design of the hosts' own. The codes are drawn by `src/lib/qr.ts` with the `uqr` package, so nothing depends on an external service.
+
 ## Likes and rankings
 
 Guests like a photo with the heart on it, in the gallery or in the full-size view. Each guest has one like per photo, enforced by the key of `Like` (photo, guest). A like is a `PUT` to `/api/media/[id]/like` and taking it back a `DELETE`, and both can be repeated. In the same transaction, `Media.likeCount` only changes when a like was actually added or removed, so the total stays right with many guests tapping at once. The heart changes right away, and goes back if the request fails. Likes are accepted while the event is open.
@@ -100,16 +106,16 @@ Each event has its own appearance, saved in `Event.appearance` as `{ "theme": "b
 | Theme | Name in the panel | Look |
 | --- | --- | --- |
 | `basic` | Padrão / Default | shadcn's default tokens, defined by `:root` in `src/app/globals.css`. New events start with it |
-| `essential` | Essencial / Essential | Newsreader titles over Inter, dark green accent |
-| `heritage` | Herança / Heritage | Cormorant Garamond titles in italic over Jost, burgundy on warm paper |
-| `confetti` | Confete / Confetti | Fraunces titles over Nunito Sans, purple accent, dark outlines and hard offset shadows |
+| `essential` | Essencial / Essential | White page, Newsreader titles at regular weight over Inter, black as the only accent, almost square corners |
+| `heritage` | Herança / Heritage | Wedding stationery: Cormorant Garamond titles over Jost, oxblood on ivory, square corners, italic monogram |
+| `confetti` | Confete / Confetti | Party: bold Jost titles over Nunito Sans, red-orange on white, rounded corners, monogram in the accent color |
 
-The last three come from the same set of design systems, a Figma Make prototype, and share square corners, a paper grain behind the page, accent-colored eyebrows, semibold titles and an accent underline under the active tab. Those shared traits live in `src/themes/editorial.css`.
+The last three started from a Figma Make prototype and were later reworked to look less generic: no paper grain, no tracked uppercase eyebrows and no cream background shared by all of them. The one trait they still share, an accent underline under the active tab, lives in `src/themes/shared.css`. Keep the text and accent colors at a contrast of at least 4.5:1 against the background.
 
 A theme changes the components in two ways:
 
 - **Tokens:** colors, `--radius`, `--font-sans` and `--heading-font`. Components only use the tokens (`bg-background`, `text-muted-foreground`), never fixed colors, so they follow whichever theme is active.
-- **Signatures:** rules in the theme's file that target a component by its `data-slot` attribute, the hook shadcn/ui components already carry (`button`, `tabs-trigger`, `input`). Our own components add `theme-scope`, `event-monogram`, `eyebrow` and `page-title`, and `Button` also sets `data-variant`. These rules are outside any cascade layer, so they win over utility classes.
+- **Signatures:** rules in the theme's file that target a component by its `data-slot` attribute, the hook shadcn/ui components already carry (`button`, `tabs-trigger`, `input`). Our own components add `theme-scope`, `event-monogram` and `page-title`, and `Button` also sets `data-variant`. These rules are outside any cascade layer, so they win over utility classes.
 
 To add a theme:
 

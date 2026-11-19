@@ -71,19 +71,14 @@ export function NameStep({
         onSubmit={handleSubmit}
         className="text-center duration-300 animate-in fade-in slide-in-from-bottom-2"
       >
-        <p
-          data-slot="eyebrow"
-          className="text-xs font-medium tracking-[0.16em] text-muted-foreground uppercase"
-        >
-          {dict.welcome}
-        </p>
+        <p className="text-sm text-muted-foreground">{dict.welcome}</p>
         <h1
           data-slot="page-title"
           className="mt-2 font-heading text-4xl leading-none tracking-tight"
         >
           {eventName}
         </h1>
-        <p className="mt-2 text-xs text-muted-foreground">{eventDate}</p>
+        <p className="mt-3 text-sm text-muted-foreground">{eventDate}</p>
 
         <div className="mt-12 grid gap-2.5 text-left">
           <Label htmlFor="guest-name">{dict.nameLabel}</Label>

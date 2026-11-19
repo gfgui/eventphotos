@@ -16,3 +16,8 @@ export async function getLocale(): Promise<Locale> {
 export async function getDictionary(): Promise<Dictionary> {
   return dictionaries[await getLocale()];
 }
+
+/** The dictionary of a given locale, for text in a language other than the page's. */
+export function dictionaryOf(locale: Locale): Dictionary {
+  return dictionaries[locale];
+}

@@ -49,7 +49,7 @@ export function PhotoGrid({ tiles, className }: Props) {
                 unoptimized
                 loading={index < photosAboveTheFold ? "eager" : "lazy"}
                 style={{ filter: filterCss(tile.filter) }}
-                className="object-cover transition duration-500 group-hover:scale-[1.03]"
+                className="object-cover"
               />
             ) : (
               <span className="absolute inset-0 grid place-items-center text-muted-foreground">

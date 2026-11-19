@@ -25,8 +25,7 @@ export const en: Dictionary = {
     nameLabel: "What is your name?",
     namePlaceholder: "Enter your full name",
     roleGreeting: "Nice to meet you, {name}.",
-    roleTitle: "Who are you on this special day?",
-    avatarEyebrow: "One last detail",
+    roleTitle: "What is your role at the event?",
     avatarTitle: "Choose your avatar",
     avatarSets: {
       casual: "Casual",
@@ -89,9 +88,8 @@ export const en: Dictionary = {
         vintage: "Vintage",
       },
     },
-    emptyTitle: "Your gallery starts here",
-    emptyDescription:
-      "Add your first photo and share this moment with all the guests.",
+    emptyTitle: "No photos here yet",
+    emptyDescription: "Take a photo or pick one from your phone's gallery.",
     emptyAction: "Choose photo",
     photoBy: "Photo by {name}",
     closeViewer: "Close",
@@ -210,9 +208,39 @@ export const en: Dictionary = {
       back: "All events",
       settings: "Settings",
       appearance: "Appearance",
+      qrCode: "QR Code",
       photos: "Photos",
       guestLink: "Guests' link",
       openAsGuest: "Open as a guest",
+    },
+    qrCode: {
+      intro:
+        "Print the card and spread it over the tables. Guests point the phone's camera at it and join, with nothing to install.",
+      loopbackWarning:
+        "The QR Code opens {url}, which only works on this computer. For the phones, set PUBLIC_URL to the notebook's IP on the event network, such as http://192.168.0.10:3000, and restart the app.",
+      wifiTitle: "Event Wi-Fi",
+      wifiHint:
+        "Optional. With the network's name, the card gets a second QR Code, which connects the phone to the Wi-Fi. None of this is saved: it is only for this card.",
+      wifiName: "Network name",
+      wifiPassword: "Password",
+      wifiPasswordHint: "Leave it blank if the network is open.",
+      print: "Print card",
+      download: "Download QR Code",
+      downloadHint:
+        "Only the QR Code of the link, as SVG, for the invitation or a design of your own.",
+      preview: "Card preview",
+      card: {
+        openOnly: "Point the phone's camera here",
+        connectStep: "1. Join the Wi-Fi",
+        openStep: "2. Open the event",
+        network: "Network: {name}",
+        password: "Password: {password}",
+        openNetwork: "Open network, no password",
+        noInternet:
+          "This network has no internet. If the phone asks, choose to stay connected.",
+        eventQrLabel: "QR Code of the event's link",
+        wifiQrLabel: "QR Code of the {name} Wi-Fi network",
+      },
     },
     appearance: {
       theme: "Theme",
@@ -224,10 +252,16 @@ export const en: Dictionary = {
         },
         essential: {
           name: "Essential",
-          description: "Neutral and contemporary",
+          description: "A white page that leaves the color to the photos",
         },
-        heritage: { name: "Heritage", description: "Romantic and ornate" },
-        confetti: { name: "Confetti", description: "Light and casual" },
+        heritage: {
+          name: "Heritage",
+          description: "Classic, like a wedding invitation",
+        },
+        confetti: {
+          name: "Confetti",
+          description: "Colorful and casual, for parties",
+        },
       },
       inUse: "In use",
       headingFont: "Title font",

@@ -27,10 +27,7 @@ export function RoleStep({
   return (
     <div className="flex flex-1 flex-col duration-300 animate-in fade-in slide-in-from-bottom-2">
       <div className="text-center">
-        <p
-          data-slot="eyebrow"
-          className="mb-2 text-xs font-medium text-muted-foreground"
-        >
+        <p className="mb-2 text-sm text-muted-foreground">
           {format(dict.roleGreeting, { name: firstName })}
         </p>
         <h1

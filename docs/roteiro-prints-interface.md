@@ -81,7 +81,7 @@ Na janela do convidado 1, com o modo de dispositivo ligado, abra o link dos conv
 - [ ] "Continuar", conjunto Descontraído, escolher um avatar.
   Print: `convidado-03-avatar.png`. Se quiser mostrar os dois conjuntos, troque para Discreto e tire `convidado-03b-avatar-discreto.png`.
 - [ ] "Entrar na galeria".
-  Print: `convidado-04-galeria-vazia.png`, com "Sua galeria começa aqui" e os botões "Tirar foto" e "Galeria".
+  Print: `convidado-04-galeria-vazia.png`, com "Nenhuma foto por aqui ainda" e os botões "Tirar foto" e "Galeria".
 
 ## 3. Envio de fotos
 

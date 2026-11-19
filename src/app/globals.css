@@ -2,7 +2,7 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 /* Event themes: see "Themes" in the README. */
-@import "../themes/editorial.css";
+@import "../themes/shared.css";
 @import "../themes/essential.css";
 @import "../themes/heritage.css";
 @import "../themes/confetti.css";

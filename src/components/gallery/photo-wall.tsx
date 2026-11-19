@@ -47,7 +47,7 @@ export function PhotoWall({ items }: { items: FeedItem[] }) {
                     unoptimized
                     loading={index < photosAboveTheFold ? "eager" : "lazy"}
                     style={{ filter: filterCss(item.filter) }}
-                    className="object-cover transition duration-500 group-hover:scale-[1.03]"
+                    className="object-cover"
                   />
                 ) : (
                   <span className="absolute inset-0 grid place-items-center text-muted-foreground">
