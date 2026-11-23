@@ -1,6 +1,6 @@
 # Roteiro de teste manual: fases 1 a 3
 
-Roteiro para conferir à mão o que já está pronto: primeiro acesso do anfitrião, criação e configuração do evento (com capa e rankings), aparência, entrada do convidado, envio de fotos pela câmera ou pela galeria, com filtros, curtidas, Pódio, download dos originais e idiomas. Moderação e tempo real ficam fora, porque ainda não existem.
+Roteiro para conferir à mão o que já está pronto: primeiro acesso do anfitrião, criação e configuração do evento (com capa e rankings), aparência, entrada do convidado, envio de fotos pela câmera ou pela galeria, com filtros, exclusão das próprias fotos, curtidas, Pódio, download dos originais e idiomas. Moderação e tempo real ficam fora, porque ainda não existem.
 
 Cada passo traz o que fazer e, em seguida, o resultado esperado. Marque `[x]` no que passar e anote o que falhar.
 
@@ -310,6 +310,19 @@ Com os dois convidados da seção 5, cada um no seu navegador.
 - [ ] No computador, "Tirar foto".
   Esperado: abre a janela de escolher arquivo, porque o computador não tem a câmera do celular. A câmera de verdade fica para a seção 14.
 
+## 12a. Excluir as próprias fotos (RF12)
+
+- [ ] Convidado 1: em "Minhas fotos", abrir uma foto publicada que tenha uma curtida do convidado 2.
+  Esperado: ao lado do coração há um botão de lixeira.
+- [ ] Tocar na lixeira e em "Cancelar".
+  Esperado: a foto continua lá.
+- [ ] Tocar na lixeira de novo e em "Excluir".
+  Esperado: a foto some de "Minhas fotos" e de "Fotos". No convidado 2, depois de recarregar, ela some da galeria e do Pódio. No painel, some da aba Fotos e do ZIP.
+- [ ] Convidado 1: abrir uma foto do convidado 2.
+  Esperado: não há lixeira, só o coração e "Fechar".
+- [ ] Convidado 1: em "Minhas fotos", tocar numa foto marcada "Falhou" (seção 5).
+  Esperado: abre direto a confirmação de exclusão, sem prévia. "Excluir" tira o selo da grade.
+
 ## 13. Acesso e segurança
 
 - [ ] Abrir um endereço de evento que não existe, como http://localhost:3000/nao-existe.
@@ -318,6 +331,8 @@ Com os dois convidados da seção 5, cada um no seu navegador.
   Esperado: erro 401, sem a foto.
 - [ ] No navegador do convidado, abrir `/api/admin/media/<id>/original`, com o mesmo id.
   Esperado: erro 401. Só o anfitrião baixa o original.
+- [ ] No console do navegador do convidado 2 (F12), rodar `await fetch("/api/media/<id>", { method: "DELETE" }).then((r) => r.status)` com o id de uma foto do convidado 1.
+  Esperado: 404, e a foto continua publicada. Só o autor exclui.
 - [ ] Sair do painel e abrir o endereço de um evento no painel (`/pt-BR/admin/events/<id>`).
   Esperado: vai para o login.
 - [ ] Por último, errar a senha 5 vezes seguidas e depois tentar com a senha certa.

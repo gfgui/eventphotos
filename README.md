@@ -18,6 +18,24 @@ Photo social network for events (TCC). Guests join through a QR Code, upload pho
 
 To check that the app reaches the database and the storage, open http://localhost:3000/api/health. The expected response is `{"database":"ok","storage":"ok"}`.
 
+## Running with Docker
+
+The app also has its own image, built from the `Dockerfile`. It's the way to run the app at the event, and the same image serves the cloud mode (RNF01): only the variables change.
+
+1. Fill in `.env`, as in the steps above.
+2. Build and start everything: `docker compose --profile app up -d --build`. The `migrate` service applies the migrations and exits, then `app` starts on port 3000.
+3. Check http://localhost:3000/api/health, as above. `docker compose ps` shows the app as `healthy` once it answers.
+
+Without `--profile app`, `docker compose up -d` starts only Postgres and Garage, for `npm run dev`. Both use port 3000, so stop the container before running `npm run dev`: `docker compose stop app`. After changing the code, run step 2 again to rebuild the image.
+
+How the image is made:
+
+- **Small and without the code:** the `runner` stage keeps only what `next build` traced (Next.js's `standalone` output), about 450 MB, with no source code or development dependencies. It runs as the `node` user, with the photo worker in the same process, and Docker checks `/api/health` every 10 seconds.
+- **Migrations apart:** the `migrate` stage has only the Prisma CLI, at the versions in `package.json`, and the migrations.
+- **Built before the event:** building needs the internet, for npm and for Prisma's engines. Running doesn't.
+- **No secret in the image:** `.dockerignore` keeps `.env` out, and the build runs with placeholder values, since `src/lib/env.ts` checks the variables as soon as a module loads. None of them stays in the output, because every page that reads one is rendered on each request. The real values come from `.env` when the container starts.
+- **Addresses inside Docker:** the app reaches Postgres and Garage by their service names, so `docker-compose.yml` sets its own `DATABASE_URL` and `S3_ENDPOINT`, and `.env` stays as it is for `npm run dev`. That `DATABASE_URL` is put together from `POSTGRES_USER`, `POSTGRES_PASSWORD` and `POSTGRES_DB`, so use only letters, digits and hyphens in them. Upload URLs still point to the host of `PUBLIC_URL`, at Garage's published port.
+
 ## Admin panel
 
 The hosts' panel is at `/admin`. On the first access there is no account yet, so the page asks for the setup code, which is the value of `ADMIN_SETUP_CODE` in `.env`, and creates the account with a name, an e-mail and a password. From then on, the page is the login and the code is no longer accepted.
@@ -64,6 +82,12 @@ The bar at the bottom of the gallery has two buttons. **Tirar foto** opens the p
 A filter is data, not an edit: its name goes to `Media.filter`, and the pages apply it with CSS (`src/lib/filters.ts`). The file sent, its versions and the ZIP never change, so the SHA-256 of the original still matches the phone's file (RNF04). `Media.source` records whether the photo came from the camera or the gallery, as the page tells it.
 
 When the app starts in local mode, it sets the bucket's CORS to the origin in `PUBLIC_URL`, and the upload URLs use the host of `PUBLIC_URL` with the port of `S3_ENDPOINT`. Other services, such as MinIO or Amazon S3, use the same code, because everything goes through the S3 API.
+
+### Deleting photos
+
+Guests delete their own photos (RF12): the trash button in the full-size view, next to the heart, asks before deleting. A photo the worker couldn't read has nothing to view, so tapping it in "Minhas fotos" goes straight to that question. The request is a `DELETE` to `/api/media/[id]` (`src/lib/photo-deletion.ts`), and only the photo's author can send it: anyone else gets a 404, as if the photo didn't exist.
+
+Deleting takes everything: the row, its likes, and the three files, the original included. The photo then leaves the gallery, the Podium, the hosts' panel and the ZIP. Guests can delete after the event closes too, since the photo is theirs, unlike likes and uploads. A photo still uploading or being processed can't be deleted yet: in a few seconds the worker would write its versions after the delete.
 
 ### Testing on a phone
 
@@ -180,6 +204,7 @@ What they cover:
 - **Export:** folders by role and by guest, with names valid on any system (`src/lib/host-media.test.ts`).
 - **Cover:** the version guests see has no EXIF and fits in 1600 pixels, the previous cover is deleted, and files that aren't photos are refused (`src/lib/event-cover.test.ts`).
 - **Likes (RF10):** one like per guest, and a total that only moves when a like comes or goes (`src/lib/likes.test.ts`).
+- **Deleting photos (RF12):** only by the author, with every file, the original included, and not while the photo is uploading or being processed (`src/lib/photo-deletion.test.ts`).
 - **Sorting and Podium (RF11):** the three orders, Em alta's two hours, and the ties (`src/lib/ranking.test.ts`, `src/lib/podium.test.ts`).
 - **Filters (RNF04):** saved as data at the start of the upload, each with a CSS value and a name in both languages (`src/lib/uploads.test.ts`, `src/lib/filters.test.ts`).
 - Passwords and session tokens, slugs, avatars, the appearance (themes, title fonts, feed styles and the defaults of older events), and the placeholders of the dictionaries in both languages.

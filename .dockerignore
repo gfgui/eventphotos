@@ -1,0 +1,19 @@
+# Rebuilt inside the image.
+node_modules
+.next
+src/generated
+*.tsbuildinfo
+next-env.d.ts
+
+# Secrets: the variables reach the container when it starts, never the image.
+.env*
+!.env.example
+
+# Not part of the app.
+.git
+.claude
+docs
+load-tests
+coverage
+Dockerfile
+.dockerignore

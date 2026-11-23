@@ -1,8 +1,10 @@
 "use client";
 
+import { Trash2Icon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { type ChangeEvent, useEffect, useRef, useState } from "react";
 import { AddPhotoBar } from "@/components/gallery/add-photo-bar";
+import { DeletePhotoDialog } from "@/components/gallery/delete-photo-dialog";
 import { EmptyGallery } from "@/components/gallery/empty-gallery";
 import type { FeedItem } from "@/components/gallery/feed-item";
 import { FilterStep } from "@/components/gallery/filter-step";
@@ -17,6 +19,7 @@ import { SortControl } from "@/components/gallery/sort-control";
 import { useLikes } from "@/components/gallery/use-likes";
 import { type Upload, useUploads } from "@/components/gallery/use-uploads";
 import { LanguageSwitcher } from "@/components/language-switcher";
+import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { MediaStatus } from "@/generated/prisma/client";
 import type { Locale } from "@/i18n/config";
@@ -61,7 +64,7 @@ export function GalleryView({
   slug,
   event,
   guest,
-  photos,
+  photos: receivedPhotos,
   podium,
   feedStyle,
   canUpload,
@@ -77,9 +80,15 @@ export function GalleryView({
   const [wasRefused, setWasRefused] = useState(false);
   const [viewedId, setViewedId] = useState<string | null>(null);
   const [isViewerOpen, setIsViewerOpen] = useState(false);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
+  // Hidden right away, before the refreshed gallery arrives without them.
+  const [deletedIds, setDeletedIds] = useState(new Set<string>());
   const cameraInput = useRef<HTMLInputElement>(null);
   const galleryInput = useRef<HTMLInputElement>(null);
   const lastBatchKey = useRef(0);
+
+  const photos = receivedPhotos.filter((photo) => !deletedIds.has(photo.id));
 
   // Until the real-time updates exist, this is how a processed photo shows up.
   const isProcessing = photos.some((photo) => photo.status === "PROCESSING");
@@ -126,7 +135,12 @@ export function GalleryView({
       alt: format(dict.photoBy, { name: photo.authorName }),
       filter: photo.filter,
       label: statusLabels[photo.status],
-      onPress: photo.displayUrl ? () => viewPhoto(photo.id) : undefined,
+      onPress: photo.displayUrl
+        ? () => viewPhoto(photo.id)
+        : // Nothing to view: the only thing left to do is to delete it.
+          photo.isMine && photo.status === "FAILED"
+          ? () => askToDelete(photo.id)
+          : undefined,
       like: likeOf(photo),
     };
   }
@@ -173,7 +187,9 @@ export function GalleryView({
     sort,
   );
   const inProgress = uploads.filter(
-    (upload) => !upload.mediaId || !knownPhotos.has(upload.mediaId),
+    (upload) =>
+      !upload.mediaId ||
+      !(knownPhotos.has(upload.mediaId) || deletedIds.has(upload.mediaId)),
   );
   const mine = [
     ...inProgress.map(uploadTile),
@@ -188,6 +204,7 @@ export function GalleryView({
 
   const viewed = photos.find((photo) => photo.id === viewedId) ?? null;
   const viewedLike = viewed && likeOf(viewed);
+  const deleting = receivedPhotos.find((photo) => photo.id === deletingId);
 
   /** Takes the photos just picked to the filter screen, minus the ones that can't be sent. */
   function pickFrom(source: UploadSource) {
@@ -215,6 +232,18 @@ export function GalleryView({
   function viewPhoto(id: string) {
     setViewedId(id);
     setIsViewerOpen(true);
+  }
+
+  function askToDelete(id: string) {
+    setIsViewerOpen(false);
+    setDeletingId(id);
+    setIsDeleteOpen(true);
+  }
+
+  function forgetPhoto(id: string) {
+    setDeletedIds((current) => new Set(current).add(id));
+    // The Podium and the rankings come from the server.
+    router.refresh();
   }
 
   const choosePhotos = () => galleryInput.current?.click();
@@ -339,7 +368,40 @@ export function GalleryView({
         open={isViewerOpen}
         onOpenChange={setIsViewerOpen}
         dict={dict}
-        actions={viewedLike && <LikeButton {...viewedLike} variant="outline" />}
+        actions={
+          <>
+            {viewedLike && <LikeButton {...viewedLike} variant="outline" />}
+            {viewed?.isMine && (
+              <Button
+                variant="outline"
+                size="icon"
+                aria-label={dict.deletePhoto.action}
+                title={dict.deletePhoto.action}
+                onClick={() => askToDelete(viewed.id)}
+              >
+                <Trash2Icon aria-hidden="true" />
+              </Button>
+            )}
+          </>
+        }
+      />
+
+      <DeletePhotoDialog
+        key={deletingId}
+        photo={
+          deleting
+            ? {
+                id: deleting.id,
+                thumbnailUrl: deleting.thumbnailUrl,
+                filter: deleting.filter,
+                alt: format(dict.photoBy, { name: deleting.authorName }),
+              }
+            : null
+        }
+        open={isDeleteOpen}
+        onOpenChange={setIsDeleteOpen}
+        onDeleted={forgetPhoto}
+        dict={dict.deletePhoto}
       />
     </main>
   );

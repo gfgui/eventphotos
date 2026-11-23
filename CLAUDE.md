@@ -41,6 +41,7 @@ Full specification (in Portuguese): @docs/especificacao-tecnica.md
 
 ## Current phase: wrapping up phases 1 to 3
 
-- Done in the code: phase 1 (Prisma schema, event creation with its cover, guest entry, upload from the gallery and the Photos tab, in local mode), phase 2 (likes, sorting, Podium and configurable rankings) and phase 3 (theme, title font, feed style, the phone's native camera and filters). The guests' language, the ZIP export and the QR Code card were brought forward.
-- Still open: the app's Docker image and the tests on real phones, from phase 1.
+- Done in the code: phase 1 (Prisma schema, event creation with its cover, guest entry, upload from the gallery and the Photos tab, in local mode), phase 2 (likes, sorting, Podium and configurable rankings) and phase 3 (theme, title font, feed style, the phone's native camera and filters). The guests' language, the ZIP export, the QR Code card and deleting one's own photos (RF12) were brought forward.
+- The app's Docker image is done: `Dockerfile`, with the `app` profile in `docker-compose.yml`.
+- Still open: the tests on real phones, from phase 1.
 - Out of scope for now: the live camera inside the page (it needs HTTPS), real-time updates (SSE), gallery pagination, moderation and cloud mode.

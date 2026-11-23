@@ -92,6 +92,16 @@ export const ptBR = {
     emptyAction: "Escolher foto",
     photoBy: "Foto de {name}",
     closeViewer: "Fechar",
+    deletePhoto: {
+      action: "Excluir a foto",
+      title: "Excluir esta foto?",
+      description:
+        "Ela sai da galeria de todos, com as curtidas, e o arquivo original é apagado. Não dá para desfazer.",
+      confirm: "Excluir",
+      cancel: "Cancelar",
+      failed:
+        "Não foi possível excluir a foto. Confira o Wi-Fi e tente de novo.",
+    },
     status: {
       uploading: "Enviando {percent}%",
       processing: "Processando",

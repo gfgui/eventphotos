@@ -93,6 +93,15 @@ export const en: Dictionary = {
     emptyAction: "Choose photo",
     photoBy: "Photo by {name}",
     closeViewer: "Close",
+    deletePhoto: {
+      action: "Delete the photo",
+      title: "Delete this photo?",
+      description:
+        "It leaves everyone's gallery, along with its likes, and the original file is erased. This can't be undone.",
+      confirm: "Delete",
+      cancel: "Cancel",
+      failed: "Couldn't delete the photo. Check the Wi-Fi and try again.",
+    },
     status: {
       uploading: "Uploading {percent}%",
       processing: "Processing",
