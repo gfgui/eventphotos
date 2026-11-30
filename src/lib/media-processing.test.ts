@@ -118,10 +118,38 @@ describe("processMedia", () => {
         thumbnailKey,
         width: 1000,
         height: 2000,
+        capturedAt: null,
         sha256: createHash("sha256").update(original).digest("hex"),
         status: "PUBLISHED",
       },
     });
+  });
+
+  it("saves when the photo was taken, as the EXIF says", async () => {
+    const original = await sharp({
+      create: { width: 300, height: 200, channels: 3, background: "#204080" },
+    })
+      .jpeg()
+      .withExif({
+        IFD0: { Make: "TestPhone" },
+        IFD2: {
+          DateTimeOriginal: "2026:11:30 10:36:54",
+          OffsetTimeOriginal: "-03:00",
+        },
+      })
+      .toBuffer();
+    storage(original);
+    media();
+
+    await processMedia("media-1");
+
+    expect(mocks.update).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: expect.objectContaining({
+          capturedAt: new Date("2026-11-30T13:36:54Z"),
+        }),
+      }),
+    );
   });
 
   it("leaves the photo for the hosts when they approve first", async () => {

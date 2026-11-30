@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { GetObjectCommand, PutObjectCommand } from "@aws-sdk/client-s3";
 import decodeHeic from "heic-decode";
 import sharp from "sharp";
+import { readCaptureDate } from "@/lib/capture-date";
 import { db } from "@/lib/db";
 import { env } from "@/lib/env";
 import { s3 } from "@/lib/storage";
@@ -35,22 +36,32 @@ function isHeic(file: Buffer) {
   return false;
 }
 
-/** The picture, upright, with its real dimensions. */
+/** The EXIF of a HEIC, which sharp reads from the container even without decoding the picture. */
+async function heicExif(original: Buffer) {
+  try {
+    return (await sharp(original).metadata()).exif;
+  } catch {
+    return undefined;
+  }
+}
+
+/** The picture, upright, with its real dimensions and the EXIF of the original. */
 async function openImage(original: Buffer) {
   if (isHeic(original)) {
     // The stock sharp doesn't read HEVC. The decoder already applies the rotation.
     const { width, height, data } = await decodeHeic({ buffer: original });
     const raw = { width, height, channels: 4 } as const;
-    return { image: sharp(data, { raw }), width, height };
+    const exif = await heicExif(original);
+    return { image: sharp(data, { raw }), width, height, exif };
   }
 
   const image = sharp(original, { failOn: "error" });
-  const { format, autoOrient } = await image.metadata();
+  const { format, autoOrient, exif } = await image.metadata();
   if (!acceptedFormats.has(format)) {
     throw new Error(`Unsupported image format: ${format}`);
   }
   // The rotation lives in the EXIF, which the new versions won't have.
-  return { image: image.rotate(), ...autoOrient };
+  return { image: image.rotate(), ...autoOrient, exif };
 }
 
 function resizeToWebp(
@@ -71,11 +82,13 @@ function resizeToWebp(
 
 /** Without keepMetadata, sharp writes no EXIF: location and camera data stay in the original. */
 async function createVersions(original: Buffer) {
-  const { image, width, height } = await openImage(original);
+  const { image, width, height, exif } = await openImage(original);
   const display = await resizeToWebp(image, displaySize, 82);
   // From the display version, so the notebook decodes the full photo only once.
   const thumbnail = await resizeToWebp(sharp(display), thumbnailSize, 72);
-  return { width, height, display, thumbnail };
+  // Kept as data for the hosts: the versions themselves carry no EXIF.
+  const capturedAt = readCaptureDate(exif);
+  return { width, height, capturedAt, display, thumbnail };
 }
 
 /** An event's cover, made like a photo's display version: upright, in WebP and without EXIF. */
@@ -142,6 +155,7 @@ export async function processMedia(mediaId: string) {
       thumbnailKey,
       width: versions.width,
       height: versions.height,
+      capturedAt: versions.capturedAt,
       sha256: createHash("sha256").update(original).digest("hex"),
       status:
         media.event.moderationMode === "APPROVE_FIRST"
