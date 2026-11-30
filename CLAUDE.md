@@ -42,6 +42,6 @@ Full specification (in Portuguese): @docs/especificacao-tecnica.md
 ## Current phase: wrapping up phases 1 to 3
 
 - Done in the code: phase 1 (Prisma schema, event creation with its cover, guest entry, upload from the gallery and the Photos tab, in local mode), phase 2 (likes, sorting, Podium and configurable rankings) and phase 3 (theme, title font, feed style, the phone's native camera and filters). The guests' language, the ZIP export, the QR Code card and deleting one's own photos (RF12) were brought forward.
-- The app's Docker image is done: `Dockerfile`, with the `app` profile in `docker-compose.yml`.
+- The app's Docker image is done: `Dockerfile`, with the `app` profile in `docker-compose.yml`. It runs `APP_PROCESSES` copies of the server (`auto` by default: half the logical cores, up to 4; `docker/cluster.cjs`), each with its own photo worker, because one Node.js process saturated one core in the load test. Keep the app stateless between requests: any process may answer any request, so no in-memory state or Next.js cache that one process could change and the others wouldn't see.
 - Still open: the tests on real phones, from phase 1.
 - Out of scope for now: the live camera inside the page (it needs HTTPS), real-time updates (SSE), gallery pagination, moderation and cloud mode.

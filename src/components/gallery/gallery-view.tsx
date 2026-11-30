@@ -73,8 +73,18 @@ export function GalleryView({
 }: Props) {
   const router = useRouter();
   const { uploads, addFiles, retry } = useUploads(slug);
-  const likes = useLikes();
   const [tab, setTab] = useState<Tab>("photos");
+  const tabs: Tab[] = podium
+    ? ["photos", "podium", "mine"]
+    : ["photos", "mine"];
+  // The hosts may turn the rankings off while the Podium is open.
+  const currentTab = tabs.includes(tab) ? tab : "photos";
+  const likes = useLikes({
+    // The Podium is ranked by the server, so a like given there needs a fresh one.
+    onSaved: () => {
+      if (currentTab === "podium") router.refresh();
+    },
+  });
   const [sort, setSort] = useState<SortMode>("hot");
   const [batch, setBatch] = useState<Batch | null>(null);
   const [wasRefused, setWasRefused] = useState(false);
@@ -196,12 +206,6 @@ export function GalleryView({
     ...photos.filter((photo) => photo.isMine).map(photoTile),
   ];
 
-  const tabs: Tab[] = podium
-    ? ["photos", "podium", "mine"]
-    : ["photos", "mine"];
-  // The hosts may turn the rankings off while the Podium is open.
-  const currentTab = tabs.includes(tab) ? tab : "photos";
-
   const viewed = photos.find((photo) => photo.id === viewedId) ?? null;
   const viewedLike = viewed && likeOf(viewed);
   const deleting = receivedPhotos.find((photo) => photo.id === deletingId);
@@ -229,6 +233,13 @@ export function GalleryView({
     setTab("mine");
   }
 
+  function changeTab(value: Tab) {
+    setTab(value);
+    // Until the real-time updates exist, opening a tab is when the guest gets the others'
+    // new photos and likes, and a Podium that counts the likes just given.
+    router.refresh();
+  }
+
   function viewPhoto(id: string) {
     setViewedId(id);
     setIsViewerOpen(true);
@@ -253,7 +264,7 @@ export function GalleryView({
 
   return (
     <main className="min-h-dvh pb-[calc(80px+env(safe-area-inset-bottom))]">
-      <Tabs value={currentTab} onValueChange={(value: Tab) => setTab(value)}>
+      <Tabs value={currentTab} onValueChange={changeTab}>
         <header className="sticky top-0 z-30 bg-background">
           <GalleryHeader event={event} guest={guest} greeting={dict.greeting} />
           <div className="mx-auto max-w-[540px] px-4">

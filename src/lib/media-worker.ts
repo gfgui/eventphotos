@@ -20,7 +20,8 @@ async function bootQueue() {
     retryBackoff: true,
   });
 
-  // One photo at a time: the same notebook is serving the whole party.
+  // One photo at a time per process: the same notebook is serving the whole party. The Docker
+  // image runs APP_PROCESSES processes, so as many photos are processed at once.
   const workOptions = {
     includeMetadata: true,
     // After each job, pg-boss waits for the next poll before fetching another. At the default

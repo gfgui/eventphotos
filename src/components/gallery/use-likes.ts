@@ -9,7 +9,7 @@ type Likeable = { id: string; likeCount: number; likedByMe: boolean };
  * kept: the total is worked out from the server's numbers, so a refreshed gallery that already
  * has the like doesn't count it twice.
  */
-export function useLikes() {
+export function useLikes({ onSaved }: { onSaved?: () => void } = {}) {
   const [wishes, setWishes] = useState(new Map<string, boolean>());
   const [pending, setPending] = useState(new Set<string>());
   const [failed, setFailed] = useState(false);
@@ -53,6 +53,7 @@ export function useLikes() {
         method: liked ? "PUT" : "DELETE",
       });
       if (!response.ok) throw new Error(`Status ${response.status}`);
+      onSaved?.();
     } catch {
       setWish(photo.id, previous);
       setFailed(true);
