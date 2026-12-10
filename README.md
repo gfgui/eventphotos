@@ -294,3 +294,7 @@ The project uses [Biome](https://biomejs.dev) for lint and formatting, instead o
 | `npm run format` | Only formats the files |
 
 Run `npm run lint` and `npm test` before each commit. Markdown files are excluded, so the documentation tables are not reformatted.
+
+## License
+
+The code is under the MIT license, in [`LICENSE`](LICENSE), which also covers the versions tagged before it, from `v0.1.0` to `v0.3.0`. The fonts in `src/fonts` keep their own license, the SIL Open Font License, in the text file next to each one.
