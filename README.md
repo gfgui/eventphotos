@@ -1,6 +1,6 @@
 # Event photos
 
-Photo social network for events (TCC). Guests join through a QR Code, upload photos, like them and see rankings, from the phone's browser and with nothing to install. The technical specification, in Portuguese, is in [docs/especificacao-tecnica.md](docs/especificacao-tecnica.md).
+Photo social network for events (TCC). Guests join through a QR Code, upload photos, like them and see rankings, from the phone's browser and with nothing to install. The technical specification, in Portuguese, is in [docs/especificacao-tecnica.md](docs/especificacao-tecnica.md), and the results of the TCC's evaluation, with the version each test used, are in [docs/evaluation.md](docs/evaluation.md).
 
 ## Requirements
 

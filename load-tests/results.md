@@ -6,6 +6,8 @@ Runs of `load-tests/guests.js`, newest first. How to run it is in "Load test", i
 
 **Where:** the notebook of the runs below (Intel Core i5-12450HX, 12 threads, 16 GB of RAM, Windows 11), now with the app in its Docker image (Docker Desktop 28.3.2, a VM with 12 CPUs and 7.6 GiB). Postgres and Garage in Docker, k6 2.4.0 in Docker, everything on the same machine, without Wi-Fi.
 
+**Version:** `v0.1.0` (commit `2197edc`). The runs with 2 and 4 processes added to it the multi-process server, committed later in `v0.2.0` (`3c2c00c`).
+
 **Scenario:** the full RNF03 load: `GUESTS=150 UPLOADERS=30 PHOTOS=3 DURATION=5m`. 150 guests browse for 5 minutes, and 15 s in, 30 of them send 3 photos each, all at once: 90 JPEGs of 12 MP and 3.3 MB. Each run starts from a new seed, and each configuration ran 3 times. `docker stats` recorded the containers every 5 s.
 
 ### One process: the gallery missed its threshold
